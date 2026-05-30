@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>SVG Path Exporter</name>
+  <id>svg.path.exporter</id>
+
+  <param name="format" type="optiongroup" appearance="combo" gui-text="Ausgabeformat">
+    <option value="openscad">OpenSCAD polygon()</option>
+    <option value="c_array">C Array</option>
+    <option value="python_array">Python Array</option>
+  </param>
+
+  <param name="unit" type="optiongroup" appearance="combo" gui-text="Einheit">
+    <option value="svg">SVG Units</option>
+    <option value="mm">Millimeter</option>
+    <option value="inch">Inch</option>
+  </param>
+
+  <param name="origin" type="optiongroup" appearance="combo" gui-text="Nullpunkt">
+    <option value="none">Kein Offset</option>
+    <option value="bottom_left">Links unten</option>
+    <option value="center">Zentriert</option>
+  </param>
+
+  <effect>
+    <object-type>path</object-type>
+    <effects-menu>
+      <submenu name="Export"/>
+    </effects-menu>
+  </effect>
+
+  <script>
+    <command reldir="extensions" interpreter="python">svg_path_exporter.py</command>
+  </script>
+</inkscape-extension>
+
